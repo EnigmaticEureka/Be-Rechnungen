@@ -73,6 +73,11 @@ Der Installer wird unter `dist/` erzeugt. Im installierten Zustand speichert die
 
 Nach Änderungen an Code, UI oder Assets muss der MSI-Installer vor einer Weitergabe erneut gebaut werden.
 
+Für einen einmaligen Build mit automatischem Start des Installers kann unter Windows
+`build_and_install.bat` doppelt angeklickt werden. Das Skript erstellt die virtuelle
+Umgebung bei Bedarf, installiert die Build-Abhängigkeiten, führt die Tests aus und startet
+anschliessend den MSI-Installer.
+
 ## macOS-App bauen und aktualisieren
 
 Der Mac-Build muss auf einem Mac erstellt werden. Der Build verwendet die Architektur des Python-Interpreters auf diesem Mac (Apple Silicon oder Intel). Für die erste Einrichtung wird Python 3.12 empfohlen. Im Terminal im Projektordner:
@@ -85,6 +90,11 @@ python build_macos.py --dmg
 ```
 
 Wenn `.venv` bereits auf dem Mac eingerichtet ist, genügt es, sie zu aktivieren und die Abhängigkeiten zu installieren. Die erstellte App liegt unter `dist/Be-Rechungen.app`; mit `--dmg` entsteht zusätzlich ein datiertes DMG im Ordner `dist/`. Beim nächsten Build werden die generierten App-Builddateien unter `dist/` ersetzt, ältere datierte DMG-Dateien bleiben erhalten. Für eine reine App ohne DMG: `python build_macos.py`.
+
+Alternativ kann auf dem Mac `build_and_install.command` doppelt angeklickt werden. Das Skript
+richtet die virtuelle Umgebung ein, installiert die Build-Abhängigkeiten, führt die Tests aus
+und erstellt die DMG. Vor dem Ersetzen einer bestehenden App wird nachgefragt; falls die
+automatische Installation nicht möglich ist, wird die DMG geöffnet.
 
 Zur Installation das DMG öffnen und `Be-Rechungen.app` nach `Programme` ziehen. Für ein Update die App zunächst beenden, ein Backup über **Einstellungen → Datenbank sichern** erstellen und die neue App in `Programme` anstelle der bisherigen App ablegen. Datenbank, Logs und Vorlagen-Cache liegen ausserhalb der App und werden beim Ersetzen der App nicht gelöscht.
 
