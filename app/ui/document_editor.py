@@ -524,7 +524,8 @@ class DocumentEditorDialog(QDialog):
         self.customer_combo.addItem("Kunde auswählen", None)
         selected_index = 0
         for index, customer in enumerate(self.context.customers.list(), start=1):
-            label = f"{customer.customer_number} - {customer.display_name}" if customer.customer_number else customer.display_name
+            name = " ".join(customer.display_name.splitlines())
+            label = f"{customer.customer_number} - {name}" if customer.customer_number else name
             self.customer_combo.addItem(label, customer.id)
             if customer.id == self.document.customer_id:
                 selected_index = index

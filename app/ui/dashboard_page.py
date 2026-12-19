@@ -81,7 +81,7 @@ class DashboardPage(QWidget):
                 document.german_type,
                 document.number,
                 document.date.strftime("%d.%m.%Y"),
-                customer_name,
+                " ".join(customer_name.splitlines()),
                 document.status,
             ]
             for column, value in enumerate(values):

@@ -612,7 +612,10 @@ class PdfService:
 
         rect = self._overlay_inner_rect(item)
         frame = Frame(rect["x"], rect["bottom"], rect["width"], rect["height"], leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-        frame.addFromList([Paragraph(self._html(text), style)], pdf_canvas)
+        remaining = [Paragraph(self._html(text), style)]
+        frame.addFromList(remaining, pdf_canvas)
+        if remaining and str(item.get("field_binding", "")) in {"customer_address", "customer_name"}:
+            raise ValueError("Die Kundenadresse passt nicht in das vorgesehene Vorlagenfeld. Bitte vergrössern Sie das Feld.")
 
     def _overlay_text_style(self, item: dict):
         from reportlab.lib import colors

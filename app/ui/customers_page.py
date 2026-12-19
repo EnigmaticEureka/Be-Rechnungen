@@ -91,7 +91,9 @@ class CustomersPage(QWidget):
         detail.setMinimumWidth(480)
         detail_layout = QVBoxLayout(detail)
         form = QFormLayout()
-        self.company_edit = QLineEdit()
+        self.company_edit = QPlainTextEdit()
+        self.company_edit.setMaximumHeight(80)
+        self.company_edit.setToolTip("Mehrere Zeilen werden in der Empfängeradresse übernommen.")
         self.contact_edit = QLineEdit()
         self.street_edit = QLineEdit()
         self.postal_edit = QLineEdit()
@@ -147,7 +149,7 @@ class CustomersPage(QWidget):
         for row, customer in enumerate(customers):
             values = [
                 (customer.customer_number, customer.customer_number.casefold()),
-                (customer.company_name, customer.company_name.casefold()),
+                (" ".join(customer.company_name.splitlines()), " ".join(customer.company_name.splitlines()).casefold()),
                 (customer.city, customer.city.casefold()),
                 (customer.phone, customer.phone.casefold()),
             ]
@@ -191,7 +193,7 @@ class CustomersPage(QWidget):
         if not customer:
             return
         self.current_customer_id = customer.id
-        self.company_edit.setText(customer.company_name)
+        self.company_edit.setPlainText(customer.company_name)
         self.contact_edit.setText(customer.contact_person)
         self.street_edit.setText(customer.street)
         self.postal_edit.setText(customer.postal_code)
@@ -252,7 +254,8 @@ class CustomersPage(QWidget):
         return [("Dokument öffnen", self.open_selected_history_document, has_selection)]
 
     def save_customer(self) -> None:
-        ok, message = validate_required(self.company_edit.text(), "Firma / Name")
+        company_name = self.company_edit.toPlainText()
+        ok, message = validate_required(company_name, "Firma / Name")
         if not ok:
             show_error(self, message)
             return
@@ -263,9 +266,14 @@ class CustomersPage(QWidget):
         number = self.number_edit.text().strip()
         if not number:
             number = self.context.numbering.generate("customer")
+        name_lines = company_name.split("\n")
+        while name_lines and not name_lines[0].strip():
+            name_lines.pop(0)
+        while name_lines and not name_lines[-1].strip():
+            name_lines.pop()
         customer = Customer(
             id=self.current_customer_id,
-            company_name=self.company_edit.text().strip(),
+            company_name="\n".join(name_lines),
             contact_person=self.contact_edit.text().strip(),
             street=self.street_edit.text().strip(),
             postal_code=self.postal_edit.text().strip(),

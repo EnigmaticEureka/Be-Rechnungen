@@ -312,7 +312,7 @@ class ReportsPage(QWidget):
         self.customer_combo.addItem("Alle Kunden", None)
         selected_index = 0
         for index, customer in enumerate(self.context.customers.list(), start=1):
-            self.customer_combo.addItem(customer.display_name, customer.id)
+            self.customer_combo.addItem(" ".join(customer.display_name.splitlines()), customer.id)
             if customer.id == current:
                 selected_index = index
         self.customer_combo.setCurrentIndex(selected_index)

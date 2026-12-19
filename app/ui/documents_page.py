@@ -157,7 +157,7 @@ class DocumentsPage(QWidget):
                 (document.german_type, document.german_type.casefold()),
                 (document.number, document.number.casefold()),
                 (document.date.strftime("%d.%m.%Y"), document.date.toordinal()),
-                (customer_name, customer_name.casefold()),
+                (" ".join(customer_name.splitlines()), " ".join(customer_name.splitlines()).casefold()),
                 (document.status, document.status.casefold()),
             ]
             for column, (text, sort_value) in enumerate(values):
@@ -181,7 +181,7 @@ class DocumentsPage(QWidget):
         self.customer_combo.addItem("Alle Kunden", None)
         customer_index = 0
         for index, customer in enumerate(self.context.customers.list(), start=1):
-            self.customer_combo.addItem(customer.display_name, customer.id)
+            self.customer_combo.addItem(" ".join(customer.display_name.splitlines()), customer.id)
             if customer.id == current_customer:
                 customer_index = index
         self.customer_combo.setCurrentIndex(customer_index)
