@@ -3,12 +3,30 @@ from __future__ import annotations
 from pathlib import Path
 
 from cx_Freeze import Executable, setup
+from cx_Freeze.command.bdist_msi import bdist_msi
+from cx_Freeze.command.build_exe import build_exe
 
 from app import APP_AUTHOR, APP_AUTHOR_EMAIL, APP_NAME, APP_VERSION
+from msi_runtime_checks import validate_msi_runtime, validate_runtime_bundle
 
 
 ROOT = Path(__file__).resolve().parent
 ICON_PATH = ROOT / "app" / "assets" / "billing_app_icon_rounded.ico"
+
+
+class CheckedBuildExe(build_exe):
+    def run(self):
+        super().run()
+        validate_runtime_bundle(self.build_exe)
+
+
+class CheckedBdistMsi(bdist_msi):
+    def run(self):
+        if not self.skip_build:
+            self.run_command("build")
+        validate_runtime_bundle(self.get_finalized_command("build_exe").build_exe)
+        super().run()
+        validate_msi_runtime(Path(self.dist_dir) / self.output_name)
 
 build_exe_options = {
     "packages": [
@@ -132,6 +150,7 @@ setup(
     author=APP_AUTHOR,
     author_email=APP_AUTHOR_EMAIL,
     description="Lokale Offerten- und Rechnungssoftware fuer Schweizer Schreinerbetriebe.",
+    cmdclass={"build_exe": CheckedBuildExe, "bdist_msi": CheckedBdistMsi},
     options={
         "build_exe": build_exe_options,
         "bdist_msi": bdist_msi_options,

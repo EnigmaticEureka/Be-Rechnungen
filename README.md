@@ -73,6 +73,10 @@ Der Installer wird unter `dist/` erzeugt. Im installierten Zustand speichert die
 
 Nach Änderungen an Code, UI oder Assets muss der MSI-Installer vor einer Weitergabe erneut gebaut werden.
 
+Der Windows-Build bündelt die Microsoft Visual C++-Laufzeit lokal mit der App. Der Build prüft die benötigten x64-DLLs im App-Ordner und im MSI und bricht bei fehlenden Dateien ab, auch bei `--skip-build`. cx_Freeze kann beim Build die Microsoft-Laufzeit herunterladen; der fertige Installer benötigt dafür keine Internetverbindung. Die Microsoft-Lizenz wird mitgeliefert. Laufzeit und Build-Abhängigkeiten müssen für Sicherheitsupdates regelmässig aktualisiert und der Installer neu gebaut werden.
+
+Vor der Weitergabe den Installer auf sauberen, aktualisierten 64-Bit-Windows-10- und Windows-11-Testsystemen ohne installierte Visual-C++-Laufzeit offline installieren und starten. PDF, Druckvorschau und Datenpersistenz prüfen. Aktualisierungen separat mit einer gesicherten Testdatenbank prüfen; ein Update derselben MSI-Version ist nicht automatisch gewährleistet.
+
 Für einen einmaligen Build mit automatischem Start des Installers kann unter Windows
 `build_and_install.bat` doppelt angeklickt werden. Das Skript erstellt die virtuelle
 Umgebung bei Bedarf, installiert die Build-Abhängigkeiten, führt die Tests aus und startet

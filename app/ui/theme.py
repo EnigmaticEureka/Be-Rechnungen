@@ -98,6 +98,8 @@ def mac_indicator_stylesheet() -> str:
 
 
 def app_stylesheet() -> str:
+    combo_down = (ASSETS_DIR / "combo_chevron_gray.svg").as_posix().replace('"', "%22")
+    combo_down_disabled = (ASSETS_DIR / "combo_chevron_disabled.svg").as_posix().replace('"', "%22")
     return f"""
     QMainWindow, QDialog, QWidget {{
         background: {Theme.BACKGROUND};
@@ -305,6 +307,40 @@ def app_stylesheet() -> str:
         background: {Theme.DISABLED_BG};
         color: {Theme.DISABLED_TEXT};
         border-color: {Theme.BORDER_SOFT};
+    }}
+
+    QComboBox, QDateEdit {{
+        margin: 1px;
+        padding: 5px 36px 5px 7px;
+    }}
+    QComboBox::down-arrow, QDateEdit::down-arrow {{
+        image: url(\"{combo_down}\");
+        width: 11px;
+        height: 7px;
+    }}
+    QComboBox::down-arrow:disabled, QDateEdit::down-arrow:disabled {{
+        image: url(\"{combo_down_disabled}\");
+    }}
+    QComboBox::drop-down, QDateEdit::drop-down {{
+        subcontrol-origin: padding;
+        subcontrol-position: top right;
+        width: 30px;
+        margin: 1px;
+        border-left: 1px solid {Theme.BORDER_SOFT};
+        border-top-right-radius: 3px;
+        border-bottom-right-radius: 3px;
+        background: {Theme.CARD_GRADIENT};
+    }}
+    QComboBox::drop-down:hover, QDateEdit::drop-down:hover {{
+        background: {Theme.SURFACE_2};
+        border-left-color: {Theme.INPUT_BORDER};
+    }}
+    QComboBox::drop-down:pressed, QDateEdit::drop-down:pressed {{
+        background: {Theme.SURFACE_3};
+    }}
+    QComboBox::drop-down:disabled, QDateEdit::drop-down:disabled {{
+        background: {Theme.DISABLED_BG};
+        border-left-color: {Theme.BORDER_SOFT};
     }}
 
     QSpinBox, QDoubleSpinBox {{
